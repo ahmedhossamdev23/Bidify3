@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Auctions - Bidify</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/my-auctions.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <h2>All Auctions</h2>
+      <a href="index.html" class="back-home-btn">Back to Home</a>
+    </div>
+  </header>
+
+  <section class="container">
+    <h3>All Auctions List</h3>
+    <div id="allAuctionGrid"></div>
+  </section>
+
+  <!-- Bid Modal -->
+  <div class="modal" id="bidModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">×</span>
+      <h2 id="modalTitle"></h2>
+      <img id="modalImage" src="" alt="" />
+      <p>Current Bid: <strong id="modalCurrentBid">$0</strong></p>
+      <p>Time Left: <span id="modalTimer"></span></p>
+      <input type="number" id="bidAmount" placeholder="Enter your bid" min="1" step="1"/>
+      <button id="placeBidBtn">Place Bid</button>
+      <p id="bidMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    const allAuctionGrid = document.getElementById('allAuctionGrid');
+
+    
+    const auctions = JSON.parse(localStorage.getItem('auctions')) || [];
+
+   
+    function displayAllAuctions() {
+      allAuctionGrid.innerHTML = '';
+      auctions.forEach((auction, index) => {
+        const div = document.createElement('div');
+        div.classList.add('auction-card');
+        div.innerHTML = `
+          <img src="${auction.image}" alt="${auction.title}" />
+          <h4>${auction.title}</h4>
+          <p>${auction.description}</p>
+          <p>Category: ${auction.category}</p>
+          <p>Starting Bid: $${auction.startingBid}</p>
+          <p>Time Left: ${auction.timeLeft} min</p>
+          <button onclick="openBidModal(${index})">Bid</button>
+        `;
+        allAuctionGrid.appendChild(div);
+      });
+    }
+
+    displayAllAuctions();
+
+    
+    function openBidModal(index) {
+      const auction = auctions[index];
+      document.getElementById('modalTitle').innerText = auction.title;
+      document.getElementById('modalImage').src = auction.image;
+      document.getElementById('modalCurrentBid').innerText = '$' + auction.startingBid;
+      document.getElementById('bidModal').style.display = 'block';
+    }
+
+    
+    document.getElementById('closeModal').onclick = function() {
+      document.getElementById('bidModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
